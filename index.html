@@ -383,7 +383,7 @@ a{color:#73bfff}
       <label>Utilisateur / Org GitHub<input type="text" id="gh-owner" placeholder="ex: votre-pseudo"></label>
       <label>Nom du Dépôt (Repo)<input type="text" id="gh-repo" placeholder="ex: mon-depot-compta"></label>
       <label>Chemin du fichier<input type="text" id="gh-path" value="bdd.json"></label>
-      <label>Personal Access Token (PAT)<input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxx"></label>
+      <label>Authentification<input type="text" id="gh-token" value="Proxy actif" readonly placeholder="ghp_xxxxxxxxxxxx"></label>
     </div>
     <div style="display:flex; gap:10px;">
       <button class="p" id="gh-save-config" style="width:auto; padding:6px 16px;">Enregistrer & Connexion</button>
@@ -906,7 +906,7 @@ window.ComptaBridge = {
 
   function isConnected() {
     const c = getGhCreds();
-    return Boolean(c.owner && c.repo && c.path && c.token);
+    return Boolean(c.owner && c.repo && c.path);
   }
 
   function updateUiStatus() {
@@ -935,10 +935,10 @@ window.ComptaBridge = {
     isSyncing = true;
 
     try {
-      const url = `https://api.github.com/repos/${creds.owner}/${creds.repo}/contents/${creds.path}`;
+      const url = `https://hermes-pat-proxy.kakesamudimba.workers.dev/?repo=${creds.owner}/${creds.repo}&path=${creds.path}`;
       const res = await fetch(url, {
         headers: {
-          "Authorization": `token ${creds.token}`,
+          "X-App-Key": "DIEU12@.com",
           "Accept": "application/vnd.github.v3+json"
         }
       });
@@ -1001,7 +1001,7 @@ window.ComptaBridge = {
       const jsonStr = JSON.stringify(localData, null, 2);
       const base64Content = btoa(unescape(encodeURIComponent(jsonStr)));
 
-      const url = `https://api.github.com/repos/${creds.owner}/${creds.repo}/contents/${creds.path}`;
+      const url = `https://hermes-pat-proxy.kakesamudimba.workers.dev/?repo=${creds.owner}/${creds.repo}&path=${creds.path}`;
       const payload = {
         message: `Mise à jour Compta SYSCOHADA (${new Date().toLocaleString("fr-FR")})`,
         content: base64Content
@@ -1011,7 +1011,7 @@ window.ComptaBridge = {
       const res = await fetch(url, {
         method: "PUT",
         headers: {
-          "Authorization": `token ${creds.token}`,
+          "X-App-Key": "DIEU12@.com",
           "Content-Type": "application/json",
           "Accept": "application/vnd.github.v3+json"
         },
@@ -1024,7 +1024,7 @@ window.ComptaBridge = {
       }
 
       const resData = await res.json();
-      ghSha = resData.content.sha;
+      ghSha = resData.sha || (resData.content && resData.content.sha);
       window.ComptaBridge.setStatus("Sauvegardé avec succès dans votre dépôt GitHub !");
     } catch (err) {
       window.ComptaBridge.setStatus("Échec de la sauvegarde sur GitHub : " + err.message);
@@ -1079,7 +1079,7 @@ window.ComptaBridge = {
         const t = tokenInput.value.trim();
 
         if (!o || !r || !t) {
-          alert("Veuillez remplir l'utilisateur, le dépôt et le jeton (PAT).");
+          alert("Veuillez remplir l'utilisateur et le dépôt.");
           return;
         }
 

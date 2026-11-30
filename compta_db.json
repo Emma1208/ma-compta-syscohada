@@ -88,6 +88,26 @@
       "db": 0,
       "cr": 25000,
       "imId": "IM-1796044447841-1"
+    },
+    {
+      "d": "2026-12-31",
+      "p": "DOT-2026",
+      "c": "681300",
+      "t": "Dotations aux amortissements d’exploitation",
+      "l": "Dotation annuelle — Gicjhjkh",
+      "db": 833.33,
+      "cr": 0,
+      "imId": "IM-1796044447841-1"
+    },
+    {
+      "d": "2026-12-31",
+      "p": "DOT-2026",
+      "c": "284500",
+      "t": "Amortissements du matériel",
+      "l": "Dotation annuelle — Gicjhjkh",
+      "db": 0,
+      "cr": 833.33,
+      "imId": "IM-1796044447841-1"
     }
   ],
   "im": [
@@ -105,11 +125,13 @@
       "p": "IM-2026-001"
     }
   ],
-  "c": {},
+  "c": {
+    "681300": "Dotations aux amortissements d’exploitation"
+  },
   "st": [],
   "co": "",
   "p": {
     "dev": "USD"
   },
-  "ts": 1796044448742
+  "ts": 1796044467424
 }

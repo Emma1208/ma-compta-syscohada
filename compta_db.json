@@ -68,14 +68,48 @@
       "l": "",
       "db": 500,
       "cr": 0
+    },
+    {
+      "d": "2026-11-30",
+      "p": "IM-2026-001",
+      "c": "245000",
+      "t": "Matériel de transport",
+      "l": "Acquisition d’immobilisation — Gicjhjkh",
+      "db": 25000,
+      "cr": 0,
+      "imId": "IM-1796044447841-1"
+    },
+    {
+      "d": "2026-11-30",
+      "p": "IM-2026-001",
+      "c": "481000",
+      "t": "Fournisseurs d’investissements",
+      "l": "Acquisition d’immobilisation — Gicjhjkh",
+      "db": 0,
+      "cr": 25000,
+      "imId": "IM-1796044447841-1"
     }
   ],
-  "im": [],
+  "im": [
+    {
+      "id": "IM-1796044447841-1",
+      "nm": "Gicjhjkh",
+      "d": "2026-11-30",
+      "ms": "2026-11-30",
+      "c": "245000",
+      "v": 25000,
+      "vr": 0,
+      "n": 5,
+      "pc": "481000",
+      "pt": "Fournisseurs d’investissements",
+      "p": "IM-2026-001"
+    }
+  ],
   "c": {},
   "st": [],
   "co": "",
   "p": {
     "dev": "USD"
   },
-  "ts": 1796044288660
+  "ts": 1796044448742
 }
